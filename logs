@@ -1,0 +1,72 @@
+Dec 04, 2024 5:00:56 PM org.apache.catalina.startup.Catalina stopServer
+SEVERE: Could not contact [localhost:8012] (base port [8012] and offset [0]). Tomcat may not be running.
+Dec 04, 2024 5:00:56 PM org.apache.catalina.startup.Catalina stopServer
+SEVERE: Error stopping Catalina
+java.net.ConnectException: Connection refused (Connection refused)
+
+
+2024-12-04 16:58:06,700 ERROR [org.apache.jackrabbit.core.util.db.ConnectionHelper] Failed to execute SQL (stacktrace on DEBUG log level): org.postgresql.util.PSQLException: FATAL: terminating connection due to administrator command
+2024-12-04 16:58:06,801 ERROR [org.apache.jackrabbit.core.util.db.ConnectionHelper] Failed to execute SQL (stacktrace on DEBUG log level): org.postgresql.util.PSQLException: This connection has been closed.
+2024-12-04 16:58:06,802 ERROR [org.apache.jackrabbit.core.cluster.ClusterNode] Periodic sync of journal failed: Unable to return record iterator.
+org.apache.jackrabbit.core.cluster.ClusterException: Unable to return record iterator.
+        at org.apache.jackrabbit.core.cluster.ClusterNode.internalSync(ClusterNode.java:343) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.cluster.ClusterNode.sync(ClusterNode.java:356) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.cluster.ClusterNode.run(ClusterNode.java:303) [jackrabbit-core-2.16.5.jar:2.16.5]
+        at java.lang.Thread.run(Thread.java:829) [?:?]
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+        at org.postgresql.jdbc.PgConnection.checkClosed(PgConnection.java:877) ~[postgresql-42.2.23.jar:42.2.23]
+        at org.postgresql.jdbc.PgConnection.getAutoCommit(PgConnection.java:837) ~[postgresql-42.2.23.jar:42.2.23]
+        at jdk.internal.reflect.GeneratedMethodAccessor90.invoke(Unknown Source) ~[?:?]
+        at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+        at java.lang.reflect.Method.invoke(Method.java:566) ~[?:?]
+        at org.apache.tomcat.jdbc.pool.ProxyConnection.invoke(ProxyConnection.java:126) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.JdbcInterceptor.invoke(JdbcInterceptor.java:108) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.interceptor.AbstractCreateStatementInterceptor.invoke(AbstractCreateStatementInterceptor.java:79) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.JdbcInterceptor.invoke(JdbcInterceptor.java:108) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.DisposableConnectionFacade.invoke(DisposableConnectionFacade.java:81) ~[tomcat-jdbc-8.5.27.jar:?]
+        at com.sun.proxy.$Proxy118.getAutoCommit(Unknown Source) ~[?:?]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper.getConnection(ConnectionHelper.java:442) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper.reallyExec(ConnectionHelper.java:393) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper$3.call(ConnectionHelper.java:380) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper$3.call(ConnectionHelper.java:376) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper$RetryManager.doTry(ConnectionHelper.java:544) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper.exec(ConnectionHelper.java:383) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.journal.DatabaseJournal.getRecords(DatabaseJournal.java:418) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.journal.AbstractJournal.doSync(AbstractJournal.java:243) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+
+
+
+
+
+2024-12-04 16:58:16,918 ERROR [org.apache.jackrabbit.core.util.db.ConnectionHelper] Failed to execute SQL (stacktrace on DEBUG log level): org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+2024-12-04 16:58:17,020 ERROR [org.apache.jackrabbit.core.util.db.ConnectionHelper] Failed to execute SQL (stacktrace on DEBUG log level): org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+2024-12-04 16:58:17,020 ERROR [org.apache.jackrabbit.core.cluster.ClusterNode] Periodic sync of journal failed: Unable to return record iterator.
+org.apache.jackrabbit.core.cluster.ClusterException: Unable to return record iterator.
+        at org.apache.jackrabbit.core.cluster.ClusterNode.internalSync(ClusterNode.java:343) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.cluster.ClusterNode.sync(ClusterNode.java:356) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.cluster.ClusterNode.run(ClusterNode.java:303) [jackrabbit-core-2.16.5.jar:2.16.5]
+        at java.lang.Thread.run(Thread.java:829) [?:?]
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+        at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:303) ~[postgresql-42.2.23.jar:42.2.23]
+        at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:51) ~[postgresql-42.2.23.jar:42.2.23]
+        at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:223) ~[postgresql-42.2.23.jar:42.2.23]
+        at org.postgresql.Driver.makeConnection(Driver.java:465) ~[postgresql-42.2.23.jar:42.2.23]
+        at org.postgresql.Driver.connect(Driver.java:264) ~[postgresql-42.2.23.jar:42.2.23]
+        at org.apache.tomcat.jdbc.pool.PooledConnection.connectUsingDriver(PooledConnection.java:310) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.PooledConnection.connect(PooledConnection.java:203) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.ConnectionPool.createConnection(ConnectionPool.java:735) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.ConnectionPool.borrowConnection(ConnectionPool.java:667) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.ConnectionPool.getConnection(ConnectionPool.java:198) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.tomcat.jdbc.pool.DataSourceProxy.getConnection(DataSourceProxy.java:132) ~[tomcat-jdbc-8.5.27.jar:?]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper.getConnection(ConnectionHelper.java:440) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper.reallyExec(ConnectionHelper.java:393) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper$3.call(ConnectionHelper.java:380) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper$3.call(ConnectionHelper.java:376) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper$RetryManager.doTry(ConnectionHelper.java:544) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.util.db.ConnectionHelper.exec(ConnectionHelper.java:383) ~[jackrabbit-data-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.journal.DatabaseJournal.getRecords(DatabaseJournal.java:418) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.journal.AbstractJournal.doSync(AbstractJournal.java:243) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.journal.DatabaseJournal.doSync(DatabaseJournal.java:452) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.journal.AbstractJournal.internalSync(AbstractJournal.java:222) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+        at org.apache.jackrabbit.core.journal.AbstractJournal.sync(AbstractJournal.java:190) ~[jackrabbit-core-2.16.5.jar:2.16.5]
+
